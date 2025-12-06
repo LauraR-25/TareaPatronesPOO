@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/comportamiento/EstadoEnviado.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/comportamiento/EstadoEnviado.java" />
+              <option name="originalContent" value="package comportamiento;&#10;&#10;public class EstadoEnviado implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: ya está Enviado. No hay más transiciones.&quot;);&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Enviado&quot;;&#10;    }&#10;}" />
+              <option name="updatedContent" value="package comportamiento;&#10;&#10;public class EstadoEnviado implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: ya está Enviado. No hay más transiciones.&quot;);&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Enviado&quot;;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/comportamiento/EstadoNuevo.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/comportamiento/EstadoNuevo.java" />
+              <option name="originalContent" value="package comportamiento;&#10;&#10;public class EstadoNuevo implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: cambiando de Nuevo a Procesando&quot;);&#10;        pedido.setEstado(new EstadoProcesando());&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Nuevo&quot;;&#10;    }&#10;}" />
+              <option name="updatedContent" value="package comportamiento;&#10;&#10;public class EstadoNuevo implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: cambiando de Nuevo a Procesando&quot;);&#10;        pedido.setEstado(new EstadoProcesando());&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Nuevo&quot;;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/comportamiento/EstadoPedido.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/comportamiento/EstadoPedido.java" />
+              <option name="originalContent" value="package comportamiento;&#10;&#10;public interface EstadoPedido {&#10;    void avanzar(Pedido pedido);&#10;    String getNombre();&#10;}" />
+              <option name="updatedContent" value="package comportamiento;&#10;&#10;public interface EstadoPedido {&#10;    void avanzar(Pedido pedido);&#10;    String getNombre();&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/comportamiento/EstadoProcesando.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/comportamiento/EstadoProcesando.java" />
+              <option name="originalContent" value="package comportamiento;&#10;&#10;public class EstadoProcesando implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: cambiando de Procesando a Enviado&quot;);&#10;        pedido.setEstado(new EstadoEnviado());&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Procesando&quot;;&#10;    }&#10;}" />
+              <option name="updatedContent" value="package comportamiento;&#10;&#10;public class EstadoProcesando implements EstadoPedido {&#10;    @Override&#10;    public void avanzar(Pedido pedido) {&#10;        System.out.println(&quot;Pedido: cambiando de Procesando a Enviado&quot;);&#10;        pedido.setEstado(new EstadoEnviado());&#10;    }&#10;&#10;    @Override&#10;    public String getNombre() {&#10;        return &quot;Procesando&quot;;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/comportamiento/Pedido.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/comportamiento/Pedido.java" />
+              <option name="originalContent" value="package comportamiento;&#10;&#10;public class Pedido {&#10;    private EstadoPedido estado;&#10;    private final String id;&#10;&#10;    public Pedido(String id) {&#10;        this.id = id;&#10;        this.estado = new EstadoNuevo();&#10;    }&#10;&#10;    public void setEstado(EstadoPedido estado) {&#10;        this.estado = estado;&#10;    }&#10;&#10;    public String getEstadoNombre() {&#10;        return estado.getNombre();&#10;    }&#10;&#10;    public void avanzarEstado() {&#10;        estado.avanzar(this);&#10;    }&#10;&#10;    @Override&#10;    public String toString() {&#10;        return &quot;Pedido[&quot; + id + &quot;] Estado=&quot; + getEstadoNombre();&#10;    }&#10;}" />
+              <option name="updatedContent" value="package comportamiento;&#10;&#10;public class Pedido {&#10;    private EstadoPedido estado;&#10;    private final String id;&#10;&#10;    public Pedido(String id) {&#10;        this.id = id;&#10;        this.estado = new EstadoNuevo();&#10;    }&#10;&#10;    public void setEstado(EstadoPedido estado) {&#10;        this.estado = estado;&#10;    }&#10;&#10;    public String getEstadoNombre() {&#10;        return estado.getNombre();&#10;    }&#10;&#10;    public void avanzarEstado() {&#10;        estado.avanzar(this);&#10;    }&#10;&#10;    @Override&#10;    public String toString() {&#10;        return &quot;Pedido[&quot; + id + &quot;] Estado=&quot; + getEstadoNombre();&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/creacional/Pizza.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/creacional/Pizza.java" />
+              <option name="originalContent" value="package creacional;&#10;&#10;public class Pizza {&#10;    private final String size;&#10;    private final boolean cheese;&#10;    private final boolean pepperoni;&#10;    private final boolean bacon;&#10;&#10;    public Pizza(String size, boolean cheese, boolean pepperoni, boolean bacon) {&#10;        this.size = size;&#10;        this.cheese = cheese;&#10;        this.pepperoni = pepperoni;&#10;        this.bacon = bacon;&#10;    }&#10;&#10;    public String getSize() {&#10;        return size;&#10;    }&#10;&#10;    public boolean hasCheese() {&#10;        return cheese;&#10;    }&#10;&#10;    public boolean hasPepperoni() {&#10;        return pepperoni;&#10;    }&#10;&#10;    public boolean hasBacon() {&#10;        return bacon;&#10;    }&#10;&#10;    @Override&#10;    public String toString() {&#10;        StringBuilder sb = new StringBuilder();&#10;        sb.append(&quot;Pizza (&quot;).append(size).append(&quot;): &quot;);&#10;        if (cheese) sb.append(&quot;Queso &quot;);&#10;        if (pepperoni) sb.append(&quot;Pepperoni &quot;);&#10;        if (bacon) sb.append(&quot;Tocino &quot;);&#10;        if (!cheese &amp;&amp; !pepperoni &amp;&amp; !bacon) sb.append(&quot;Sin ingredientes&quot;);&#10;        return sb.toString();&#10;    }&#10;}" />
+              <option name="updatedContent" value="package creacional;&#10;&#10;public class Pizza {&#10;    private final String size;&#10;    private final boolean cheese;&#10;    private final boolean pepperoni;&#10;    private final boolean bacon;&#10;&#10;    public Pizza(String size, boolean cheese, boolean pepperoni, boolean bacon) {&#10;        this.size = size;&#10;        this.cheese = cheese;&#10;        this.pepperoni = pepperoni;&#10;        this.bacon = bacon;&#10;    }&#10;&#10;    public String getSize() {&#10;        return size;&#10;    }&#10;&#10;    public boolean hasCheese() {&#10;        return cheese;&#10;    }&#10;&#10;    public boolean hasPepperoni() {&#10;        return pepperoni;&#10;    }&#10;&#10;    public boolean hasBacon() {&#10;        return bacon;&#10;    }&#10;&#10;    @Override&#10;    public String toString() {&#10;        StringBuilder sb = new StringBuilder();&#10;        sb.append(&quot;Pizza (&quot;).append(size).append(&quot;): &quot;);&#10;        if (cheese) sb.append(&quot;Queso &quot;);&#10;        if (pepperoni) sb.append(&quot;Pepperoni &quot;);&#10;        if (bacon) sb.append(&quot;Tocino &quot;);&#10;        if (!cheese &amp;&amp; !pepperoni &amp;&amp; !bacon) sb.append(&quot;Sin ingredientes&quot;);&#10;        return sb.toString();&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/creacional/PizzaBuilder.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/creacional/PizzaBuilder.java" />
+              <option name="originalContent" value="package creacional;&#10;&#10;public class PizzaBuilder {&#10;    private String size = &quot;Mediana&quot;;&#10;    private boolean cheese = false;&#10;    private boolean pepperoni = false;&#10;    private boolean bacon = false;&#10;&#10;    public PizzaBuilder setSize(String size) {&#10;        this.size = size;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addCheese() {&#10;        this.cheese = true;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addPepperoni() {&#10;        this.pepperoni = true;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addBacon() {&#10;        this.bacon = true;&#10;        return this;&#10;    }&#10;&#10;    public Pizza build() {&#10;        return new Pizza(size, cheese, pepperoni, bacon);&#10;    }&#10;}" />
+              <option name="updatedContent" value="package creacional;&#10;&#10;public class PizzaBuilder {&#10;    private String size = &quot;Mediana&quot;;&#10;    private boolean cheese = false;&#10;    private boolean pepperoni = false;&#10;    private boolean bacon = false;&#10;&#10;    public PizzaBuilder setSize(String size) {&#10;        this.size = size;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addCheese() {&#10;        this.cheese = true;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addPepperoni() {&#10;        this.pepperoni = true;&#10;        return this;&#10;    }&#10;&#10;    public PizzaBuilder addBacon() {&#10;        this.bacon = true;&#10;        return this;&#10;    }&#10;&#10;    public Pizza build() {&#10;        return new Pizza(size, cheese, pepperoni, bacon);&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/creacional/PizzaDirector.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/creacional/PizzaDirector.java" />
+              <option name="originalContent" value="package creacional;&#10;&#10;public class PizzaDirector {&#10;    private final PizzaBuilder builder;&#10;&#10;    public PizzaDirector(PizzaBuilder builder) {&#10;        this.builder = builder;&#10;    }&#10;&#10;    public Pizza buildHawaiana() {&#10;        return builder.setSize(&quot;Grande&quot;).addCheese().addBacon().build();&#10;    }&#10;&#10;    public Pizza buildPepperoni() {&#10;        return builder.setSize(&quot;Mediana&quot;).addCheese().addPepperoni().build();&#10;    }&#10;&#10;    public Pizza buildSimple() {&#10;        return builder.setSize(&quot;Pequeña&quot;).build();&#10;    }&#10;}" />
+              <option name="updatedContent" value="package creacional;&#10;&#10;public class PizzaDirector {&#10;    private final PizzaBuilder builder;&#10;&#10;    public PizzaDirector(PizzaBuilder builder) {&#10;        this.builder = builder;&#10;    }&#10;&#10;    public Pizza buildHawaiana() {&#10;        return builder.setSize(&quot;Grande&quot;).addCheese().addBacon().build();&#10;    }&#10;&#10;    public Pizza buildPepperoni() {&#10;        return builder.setSize(&quot;Mediana&quot;).addCheese().addPepperoni().build();&#10;    }&#10;&#10;    public Pizza buildSimple() {&#10;        return builder.setSize(&quot;Pequeña&quot;).build();&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/estructural/Cafe.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/estructural/Cafe.java" />
+              <option name="originalContent" value="package estructural;&#10;&#10;public abstract class Cafe {&#10;    public abstract String getDescripcion();&#10;    public abstract double getCosto();&#10;}" />
+              <option name="updatedContent" value="package estructural;&#10;&#10;public abstract class Cafe {&#10;    public abstract String getDescripcion();&#10;    public abstract double getCosto();&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/estructural/CafeSimple.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/estructural/CafeSimple.java" />
+              <option name="originalContent" value="package estructural;&#10;&#10;public class CafeSimple extends Cafe {&#10;    @Override&#10;    public String getDescripcion() {&#10;        return &quot;Café simple&quot;;&#10;    }&#10;&#10;    @Override&#10;    public double getCosto() {&#10;        return 1.0;&#10;    }&#10;}" />
+              <option name="updatedContent" value="package estructural;&#10;&#10;public class CafeSimple extends Cafe {&#10;    @Override&#10;    public String getDescripcion() {&#10;        return &quot;Café simple&quot;;&#10;    }&#10;&#10;    @Override&#10;    public double getCosto() {&#10;        return 1.0;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
